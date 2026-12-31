@@ -1,0 +1,72 @@
+
+*::after , *::before {
+    box-sizing: border-box;
+}
+
+
+form {
+    display: block;
+    gap:1.5rem;
+    background-color: rgb(3, 3, 46);
+    color: rgb(5, 214, 214);
+    width: 80%;
+    position: relative;
+    border: 1px solid aqua;
+    border-radius: 25px;
+}
+input {
+    width: 100%;
+        background-color: rgb(5, 5, 53);
+        border: 1px solid aqua;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    color: white;
+    margin: 10px;
+
+}
+input::placeholder {
+     color: grey;
+}
+hr {
+    width: 90%;
+}
+
+.ExContainer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    flex-direction: row;
+    margin: 40px;
+}
+.Block {
+    position: relative;
+    display: block;
+    width: 70%;
+    gap : 1rem;
+}
+
+.inputContainer {
+    display: inline;
+    margin: 20px;
+}
+
+button {
+  padding: 0.3rem 1rem;
+  margin-inline: 10px;
+  font-size: 12px;
+  background-color: #0a1429;
+  border: 2px solid aqua;
+  color: white;
+  border-radius: 5px;
+}
+
+button:hover {
+  padding: 0.3rem 1rem;
+  margin-inline: 10px;
+  font-size: 12px;
+  background-color: aqua;
+  color: rgb(0, 0, 0);
+
+}
