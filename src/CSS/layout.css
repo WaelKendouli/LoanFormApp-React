@@ -14,12 +14,12 @@ form {
     border: 1px solid aqua;
     border-radius: 25px;
 }
-input {
+ input {
     width: 100%;
         background-color: rgb(5, 5, 53);
         border: 1px solid aqua;
     border-radius: 5px;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.8rem;
     color: white;
     margin: 10px;
 
@@ -36,9 +36,9 @@ hr {
     justify-content: center;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.8rem;
+    gap: 2rem;
     flex-direction: row;
-    margin: 40px;
+    margin: 10px;
 }
 .Block {
     position: relative;
@@ -48,24 +48,35 @@ hr {
 }
 
 .inputContainer {
-    display: inline;
-    margin: 20px;
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    justify-content: center;
+    gap : 0.3rem;
+    margin: 10px;
 }
 
 button {
-  padding: 0.3rem 1rem;
+  padding: 2rem 2.8rem;
   margin-inline: 10px;
-  font-size: 12px;
+  font-size: 17px;
+  font-weight: bold;
   background-color: #0a1429;
   border: 2px solid aqua;
   color: white;
   border-radius: 5px;
+  cursor: pointer;
+}
+
+.Error {
+    color : #f90404;
+    font-size: 12px;
+    display: none;
 }
 
 button:hover {
-  padding: 0.3rem 1rem;
+  padding:  2rem 2.8rem;
   margin-inline: 10px;
-  font-size: 12px;
   background-color: aqua;
   color: rgb(0, 0, 0);
 
