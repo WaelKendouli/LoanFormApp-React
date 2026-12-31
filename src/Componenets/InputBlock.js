@@ -6,7 +6,7 @@ export function InputBlock({labelName , inputname , value ,  ValidationFunction 
 return (<div className='inputContainer'>
 <label>{labelName}</label>
  <input value={value} onChange={(e) => {
-    if (ValidationFunction !== null || ValidationFunction !== undefined ) {
+    if (ValidationFunction !== null && ValidationFunction !== undefined ) {
       if ( ValidationFunction(e)=== false) {
         ErorrMessage = "Input is not valid"
     }
