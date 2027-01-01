@@ -1,9 +1,12 @@
 import '../CSS/layout.css'
 import { InputBlock } from '../Componenets/InputBlock.js';
 import { useState } from 'react';
+import { useRef } from "react";
+import Dialog from "../Componenets/diag.js";
 
 export  function MyForm()
 {
+   const dialogRef = useRef(null);
   const Regex = {
    name: /^[\p{L}\p{M}]+(?:[' -][\p{L}\p{M}]+)*$/u,
   phone: /^\+?[1-9]\d{9}$/,
@@ -40,7 +43,7 @@ export  function MyForm()
    
    }
 
-
+   
 
    
 
@@ -80,7 +83,9 @@ export  function MyForm()
    }
 
   
-    return (<form>
+    return (<form onSubmit={(e) => {e.preventDefault();
+       dialogRef.current.showModal();
+    }}>
           <h1>Loan management form</h1>
           <hr></hr>
           <div className='ExContainer'>
@@ -91,7 +96,14 @@ export  function MyForm()
                 <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.salary}  txtType='number' labelName="Salary" inputName="salary" txtplaceholder='Enter salary ...'/>
                 <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.isEmployee} txtType='checkbox' labelName="Are you an Employee ?" inputName="isEmployee" txtplaceholder='Enter salary ...'/>
             </div>
-            <button id="BtnSubmit" disabled ={allowSubmit} type="submit">Submit form</button>            
+            <button id="BtnSubmit" disabled ={allowSubmit} type="submit">Submit form</button>  
+             <Dialog
+        ref={dialogRef}
+        fullname={frm.name}
+        phone={frm.phone}
+        age={frm.age}
+        salary={frm.salary}
+            />          
           </div>
         </form>);
 }
