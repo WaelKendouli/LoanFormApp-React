@@ -1,29 +1,35 @@
 import '../CSS/layout.css';
+import { useState } from 'react';
 
-export function InputBlock({labelName , inputname , value , HandelingOnChangeFunction , ValidationFunction , txtType="text"  ,txtplaceholder ="Enter Input"})
+
+
+export function InputBlock({labelName ,  inputName , value , HandelingOnChangeFunction , ValidationFunction , txtType="text"  ,txtplaceholder ="Enter Input"})
 {
-    let ErorrMessage = "";
-return (<div className='inputContainer'>
-<label>{labelName}</label>
- <input value={value} onChange={(e) => {
-    let ValidationResult = true ;
+    const [ErorrMessage , setError] = useState("");
+    
+    function HandleInput(e)
+    { 
     if (ValidationFunction !== null && ValidationFunction !== undefined ) {
       if ( ValidationFunction(e)=== false) {
-        ErorrMessage = "Input is not valid"
-        ValidationResult = false;
+        setError("Input is not valid");  
     }
     else
     {
-        ErorrMessage = "";
-        ValidationResult = true;
-    }   
-    if (ValidationResult === true && HandelingOnChangeFunction!== undefined && HandelingOnChangeFunction!== null) {
+        setError("");
+       if ( HandelingOnChangeFunction!== undefined && HandelingOnChangeFunction!== null) {
         HandelingOnChangeFunction(e);
     }
-     }
-   
+    }   
+    }
+    }
+
+
+return (<div className='inputContainer'>
+<label>{labelName}</label>
+ <input value={value} onChange={(e) => {
+    HandleInput(e);
  }} 
- type={txtType} placeholder={txtplaceholder} name={inputname}/>
+ type={txtType} placeholder={txtplaceholder} name={inputName}/>
  <label className='Error'>{ErorrMessage}</label>
 </div>
     );
