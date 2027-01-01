@@ -18,9 +18,9 @@ export function InputBlock({labelName ,  inputName , value , HandelingOnChangeFu
         setError("");
        
     }
-     if (ErorrMessage[e.target.name]) {
+    /* if (ErorrMessage[e.target.name]) {
       setError((prev) => ({ ...prev, [e.target.name]: "" }));
-    }
+    }*/
     if ( HandelingOnChangeFunction!== undefined && HandelingOnChangeFunction!== null) {
         HandelingOnChangeFunction(e);
     }   
