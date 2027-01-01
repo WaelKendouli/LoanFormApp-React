@@ -11,17 +11,32 @@ export  function MyForm()
     isEmployee : true ,
     age : 0
    }
-   const [frm , setFrmObj] = useState(formObj);
+      const [frm , setFrmObj] = useState(formObj);
+
+   function HandelChanging(e)
+   {
+    const Copy = {...frm , [e.target.name] : e.target.value }
+    setFrmObj(Copy);
+    console.log(frm);
+   }
+
+   function HandleChangingCheckBox(e)
+   {
+    const Copy = {...frm , isEmployee : e.target.checked }
+    setFrmObj(Copy);
+    console.log(frm);
+   }
+  
     return (<form>
           <h1>Loan management form</h1>
           <hr></hr>
           <div className='ExContainer'>
             <div className='Block'>
-                <InputBlock value = {frm.name} txtType='text' labelName="Name" inputName="Name"/>
-                <InputBlock value = {frm.phone} labelName="Phone" inputName="PhoneName" txtplaceholder='Phone Number ...'/>
-                <InputBlock value = {frm.age}  txtType='number' labelName="Age" inputName="Age" txtplaceholder='Enter age ...'/>
-                <InputBlock value = {frm.salary}  txtType='number' labelName="Salary" inputName="Salary" txtplaceholder='Enter salary ...'/>
-                <InputBlock value = {frm.isEmployee} txtType='checkbox' labelName="Are you an Employee ?" inputName="quest" txtplaceholder='Enter salary ...'/>
+                <InputBlock HandelingOnChangeFunction={HandelChanging} value = {frm.name} txtType='text' labelName="Name" inputName="name"/>
+                <InputBlock HandelingOnChangeFunction={HandelChanging} value = {frm.phone} labelName="Phone" inputName="phone" txtplaceholder='Phone Number ...'/>
+                <InputBlock HandelingOnChangeFunction={HandelChanging} value = {frm.age}  txtType='number' labelName="Age" inputName="age" txtplaceholder='Enter age ...'/>
+                <InputBlock HandelingOnChangeFunction={HandelChanging} value = {frm.salary}  txtType='number' labelName="Salary" inputName="salary" txtplaceholder='Enter salary ...'/>
+                <InputBlock HandelingOnChangeFunction={HandleChangingCheckBox} value = {frm.isEmployee} txtType='checkbox' labelName="Are you an Employee ?" inputName="isEmployee" txtplaceholder='Enter salary ...'/>
             </div>
             <button type="submit">Submit form</button>            
           </div>
