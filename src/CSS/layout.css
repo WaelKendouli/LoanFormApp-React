@@ -69,8 +69,8 @@ button {
 }
 
 .Error {
-    color : #f90404;
-    font-size: 12px;
+    color : #ff007b;
+    font-size: 16px;
 }
 
 button:hover {

@@ -11,14 +11,18 @@ export function InputBlock({labelName ,  inputName , value , HandelingOnChangeFu
     { 
     if (ValidationFunction !== null && ValidationFunction !== undefined ) {
       if ( ValidationFunction(e)=== false) {
-        setError("Input is not valid");  
+        setError(`${e.target.name} is not valid.`);  
     }
     else
     {
         setError("");
-       if ( HandelingOnChangeFunction!== undefined && HandelingOnChangeFunction!== null) {
-        HandelingOnChangeFunction(e);
+       
     }
+     if (ErorrMessage[e.target.name]) {
+      setError((prev) => ({ ...prev, [e.target.name]: "" }));
+    }
+    if ( HandelingOnChangeFunction!== undefined && HandelingOnChangeFunction!== null) {
+        HandelingOnChangeFunction(e);
     }   
     }
     }
