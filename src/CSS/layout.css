@@ -113,3 +113,10 @@ dialog {
     border: 1px solid aqua;
     border-radius: 25px;
 }
+
+
+.MutedTitle {
+    color : gray;
+font-weight: 700;
+font-size: 14px;
+}

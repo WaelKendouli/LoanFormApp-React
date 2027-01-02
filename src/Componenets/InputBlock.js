@@ -1,6 +1,6 @@
 import '../CSS/layout.css';
 import { useState } from 'react';
-
+import { MutedTitle } from './mutedTitle';
 
 
 export function InputBlock({labelName ,  inputName , value , HandelingOnChangeFunction , ValidationFunction , txtType="text"  ,txtplaceholder ="Enter Input"})
@@ -29,12 +29,14 @@ export function InputBlock({labelName ,  inputName , value , HandelingOnChangeFu
 
 
 return (<div className='inputContainer'>
+    <MutedTitle></MutedTitle>
 <label>{labelName}</label>
  <input value={value} onChange={(e) => {
     HandleInput(e);
  }} 
  type={txtType} placeholder={txtplaceholder} name={inputName}/>
  <label className='Error'>{ErorrMessage}</label>
+
 </div>
     );
 } 

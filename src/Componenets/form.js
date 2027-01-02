@@ -3,6 +3,7 @@ import { InputBlock } from '../Componenets/InputBlock.js';
 import { useState } from 'react';
 import { useRef } from "react";
 import Dialog from "../Componenets/diag.js";
+import { frmLoanContext } from '../Contexts/LoanFormContext.js';
 
 export  function MyForm()
 {
@@ -44,7 +45,10 @@ export  function MyForm()
    }
 
    
-
+   function LogSalary()
+   {
+    console.log("salary");
+   }
    
 
    function Validate(e)
@@ -90,7 +94,12 @@ export  function MyForm()
           <hr></hr>
           <div className='ExContainer'>
             <div className='Block'>
-                <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.name} txtType='text' labelName="Name" inputName="name"/>
+                <frmLoanContext.Provider value={{ name : "Wael kendouli" , value: 22 , LoggerFunction : LogSalary }}>
+                  <InputBlock/>
+                </frmLoanContext.Provider>
+               
+
+               <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.name} txtType='text' labelName="Name" inputName="name"/>
                 <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.phone} labelName="Phone" inputName="phone" txtplaceholder='Phone Number ...'/>
                 <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.age}  txtType='number' labelName="Age" inputName="age" txtplaceholder='Enter age ...'/>
                 <InputBlock ValidationFunction={Validate} HandelingOnChangeFunction={HandelChanging} value = {frm.salary}  txtType='number' labelName="Salary" inputName="salary" txtplaceholder='Enter salary ...'/>
